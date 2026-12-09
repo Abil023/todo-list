@@ -44,7 +44,7 @@ gestionnaire-taches/
     ├── api/
     │   └── api.js                  # Fonctions simples pour lire/ajouter des tâches
     ├── composants/
-    │   └── BarreNavigation.jsx     # Menu du haut (commun à toutes les pages)
+    │   └── Header.jsx              # Menu du haut (commun à toutes les pages)
     ├── pages/                      #  C'est ici que chaque membre travaille !
     │   ├── ListePage.jsx           # Route "/"           -> Corneille
     │   ├── AjouterPage.jsx         # Route "/ajouter"    -> Lys

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-function BarreNavigation() {
+function Header() {
   return (
     <nav className="nav">
       <Link to="/" className="nav_logo">
@@ -22,4 +22,4 @@ function BarreNavigation() {
   );
 }
 
-export default BarreNavigation;
+export default Header;

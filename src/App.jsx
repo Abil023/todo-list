@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import BarreNavigation from './composants/BarreNavigation.jsx';
+import Header from './composants/Header.jsx';
 import ListePage from './pages/ListePage.jsx';
 import DetailsPage from './pages/DetailsPage.jsx';
 import AjouterPage from './pages/AjouterPage.jsx';
@@ -10,7 +10,7 @@ import AProposPage from './pages/AProposPage.jsx';
 function App() {
   return (
     <div>
-      <BarreNavigation />
+      <Header />
 
       <main className="conteneur">
         <Routes>
