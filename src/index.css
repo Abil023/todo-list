@@ -1,0 +1,116 @@
+/* Styles simples du projet — classes prêtes à l'emploi avec className="..." */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin-bottom: 0.5rem;
+}
+
+/* Conteneur principal centré */
+.conteneur {
+  max-width: 750px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Barre de navigation */
+.nav {
+  background-color: #0f172a;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav_logo {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.nav_liens {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.nav_liens a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.nav_liens a:hover {
+  color: #38bdf8;
+}
+
+/* Carte blanche pour encadrer une tâche ou un bloc */
+.carte {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+/* Champ de formulaire (label + input ou textarea) */
+.champ {
+  margin-bottom: 1rem;
+}
+
+.champ label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* Bouton principal */
+.bouton {
+  display: inline-block;
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background-color: #0369a1;
+}
+
+/* Message d'erreur */
+.erreur {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}

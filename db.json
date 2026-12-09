@@ -1,0 +1,16 @@
+{
+  "taches": [
+    {
+      "id": 1,
+      "titre": "Découvrir les composants React",
+      "description": "Comprendre comment créer une fonction qui retourne du JSX.",
+      "terminee": true
+    },
+    {
+      "id": 2,
+      "titre": "Utiliser useState et useEffect",
+      "description": "Récupérer les tâches depuis l'API locale et les afficher à l'écran.",
+      "terminee": false
+    }
+  ]
+}
