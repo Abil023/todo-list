@@ -1,20 +1,20 @@
-# Todo-List — Gestionnaire de tâches
+# todo-list — Gestionnaire de tâches
 
 ## Présentation du projet
 
-Bienvenue dans **Todo-List**, un projet d'équipe réalisé dans le cadre du **Module 8** de la formation en développement web à **Kadea Academy**.
+Bienvenue dans **todo-list**, un projet d'équipe réalisé dans le cadre du Module 8 de la formation en développement web à Kadea Academy.
 
 L'objectif est de créer une application React permettant de consulter les tâches, d'afficher leurs détails et d'enregistrer de nouvelles tâches dans une API locale. Chaque développeur travaille sur sa propre page dans `src/pages/`.
 
 ## Technologies utilisées
 
-- **React** : création des interfaces et des composants.
-- **Vite** : création et démarrage du projet.
-- **React Router** : navigation entre les pages sans rechargement complet.
-- **JSON Server** : API REST locale basée sur `db.json`.
-- **JavaScript** : logique de programmation et appels API avec `fetch`.
-- **CSS** : mise en forme de l'application.
-- **Git et GitHub** : gestion des versions et collaboration.
+- React : création des interfaces et des composants.
+- Vite : création et démarrage du projet.
+- React Router : navigation entre les pages sans rechargement complet.
+- JSON Server : API REST locale basée sur `db.json`.
+- JavaScript : logique de programmation et appels API avec `fetch`.
+- CSS : mise en forme de l'application.
+- Git et GitHub : gestion des versions et collaboration.
 
 ---
 
@@ -31,15 +31,15 @@ npm install
 ### 2. Lancer l'API locale (Terminal 1)
 
 ```bash
-npm run server
+npm run api
 ```
 
-Cette commande lance JSON Server, qui lit le fichier `db.json` et rend les tâches accessibles sur http://localhost:3001/taches.
+Cette commande lance JSON Server, qui lit le fichier `db.json` et rend les tâches accessibles sur http://localhost:3000/taches.
 
-Le fichier `package.json` contient le script suivant dans `scripts` :
+Le fichier `package.json` doit contenir le script suivant dans `scripts` :
 
 ```json
-"server": "json-server --watch db.json --port 3001"
+"api": "json-server db.json --port 3000"
 ```
 
 ### 3. Lancer React (Terminal 2)
@@ -55,21 +55,23 @@ Ouvrez http://localhost:5173/ dans votre navigateur (ou l'adresse indiquée par 
 ## Structure du projet
 
 ```text
-todo-list/
+wivetel-todo/
 ├── db.json                         # Données des tâches
 ├── index.html                      # Page HTML unique
 ├── package.json                    # Dépendances et scripts npm
-├── vite.config.js                  # Configuration de Vite
 └── src/
-    ├── api/
-    │   └── api.js                  # Fonctions de communication avec l'API
-    ├── composants/
-    │   └── Header.jsx              # Barre de navigation
+    ├── api.js                      # Fonctions de communication avec l'API
+    ├── components/
+    │   ├── Header.jsx              # Barre de navigation
+    │   ├── TacheCard.jsx           # Carte d'une tâche
+    │   ├── Chargement.jsx          # Message de chargement
+    │   └── MessageErreur.jsx       # Message d'erreur et réessai
     ├── pages/
-    │   ├── ListePage.jsx           # Liste des tâches — Corneille
-    │   ├── AjouterPage.jsx         # Ajout d'une tâche — Lys
-    │   ├── DetailsPage.jsx         # Détails d'une tâche — Carlos
-    │   └── AProposPage.jsx         # Présentation — Arnold
+    │   ├── Accueil.jsx             # Liste des tâches — Corneille
+    │   ├── AjouterTache.jsx        # Ajout d'une tâche — Lys
+    │   ├── DetailTache.jsx         # Détails d'une tâche — Carlos
+    │   ├── APropos.jsx             # Présentation — Arnold
+    │   └── NotFound.jsx            # Page 404
     ├── App.jsx                     # Configuration des routes
     ├── index.css                   # Styles de l'application
     └── main.jsx                    # Point d'entrée de React
@@ -81,12 +83,12 @@ todo-list/
 
 | Développeur | Fichier attribué | Route | Mission et notions React à pratiquer |
 | :--- | :--- | :--- | :--- |
-| **Corneille** | `src/pages/ListePage.jsx` | `/` | Afficher la liste, gérer le chargement, les erreurs et la liste vide : `useState`, `useEffect`, `map()`, `Link`, `recupererTaches()`. |
-| **Lys** | `src/pages/AjouterPage.jsx` | `/ajouter` | Créer un formulaire contrôlé, valider les champs et enregistrer une tâche : `useState`, `value`, `onChange`, `onSubmit`, `preventDefault()`, `useNavigate`, `creerTache()`. |
-| **Carlos** | `src/pages/DetailsPage.jsx` | `/taches/:id` | Afficher une tâche par son identifiant et gérer les erreurs et les tâches introuvables : `useParams`, `useState`, `useEffect`, `recupererTacheParId(id)`. |
-| **Arnold** | `src/pages/AProposPage.jsx` | `/apropos` | Présenter le projet et l'équipe : JSX, titres, paragraphes, listes et `Link`. |
+| **Corneille** | `src/pages/Accueil.jsx` | `/` | Afficher la liste, gérer le chargement, les erreurs et la liste vide : `useState`, `useEffect`, `map()`, `Link`, `chargerTaches()`. |
+| **Lys** | `src/pages/AjouterTache.jsx` | `/ajouter` | Créer un formulaire contrôlé, valider les champs et enregistrer une tâche : `useState`, `value`, `onChange`, `onSubmit`, `preventDefault()`, `useNavigate`, `creerTache()`. |
+| **Carlos** | `src/pages/DetailTache.jsx` | `/taches/:id` | Afficher une tâche par son identifiant et gérer les erreurs et les tâches introuvables : `useParams`, `useState`, `useEffect`, `chargerTache(id)`. |
+| **Arnold** | `src/pages/APropos.jsx` | `/a-propos` | Présenter le projet et l'équipe : JSX, titres, paragraphes, listes et `Link`. |
 
-Les composants communs, la configuration des routes et l'intégration finale sont des responsabilités collectives à coordonner.
+Les composants communs, la configuration des routes, la page 404 et l'intégration finale sont des responsabilités collectives à coordonner.
 
 ---
 
@@ -98,7 +100,7 @@ Les composants communs, la configuration des routes et l'intégration finale son
 - Valider les champs avant l'envoi.
 - Afficher un message pendant le chargement.
 - Afficher un message en cas d'erreur ou de liste vide.
-- Gérer les tâches introuvables.
+- Gérer les tâches et les pages introuvables.
 - Conserver les nouvelles tâches dans `db.json`.
 - Naviguer entre les pages sans rechargement complet.
 
@@ -106,12 +108,11 @@ Les composants communs, la configuration des routes et l'intégration finale son
 
 ## Propriétés d'une tâche (`db.json`)
 
-Chaque tâche enregistrée dans `db.json` possède quatre propriétés :
+Dans la version actuelle, une tâche possède trois propriétés :
 
 - `id` : identifiant unique, généré par JSON Server lors de la création.
 - `titre` : titre de la tâche.
 - `description` : description de la tâche.
-- `terminee` : statut de la tâche (`true` si terminée, `false` si en cours).
 
 Exemple de contenu du fichier `db.json` :
 
@@ -119,16 +120,14 @@ Exemple de contenu du fichier `db.json` :
 {
   "taches": [
     {
-      "id": 1,
-      "titre": "Découvrir les composants React",
-      "description": "Comprendre comment créer une fonction qui retourne du JSX.",
-      "terminee": true
+      "id": "1",
+      "titre": "Réviser React",
+      "description": "Comprendre les composants et les hooks."
     },
     {
-      "id": 2,
-      "titre": "Utiliser useState et useEffect",
-      "description": "Récupérer les tâches depuis l'API locale et les afficher à l'écran.",
-      "terminee": false
+      "id": "2",
+      "titre": "Préparer la défense",
+      "description": "Réviser les notions du module 8."
     }
   ]
 }
@@ -136,30 +135,25 @@ Exemple de contenu du fichier `db.json` :
 
 ---
 
-## Communication avec l'API (`src/api/api.js`)
+## Communication avec l'API (`src/api.js`)
 
 Toutes les requêtes HTTP sont centralisées dans ce fichier.
 
 | Fonction | Méthode HTTP | Adresse | Rôle |
 | :--- | :--- | :--- | :--- |
-| `recupererTaches()` | GET | `/taches` | Récupérer toutes les tâches. |
-| `recupererTacheParId(id)` | GET | `/taches/:id` | Récupérer une tâche par son identifiant ou lever une erreur si elle est introuvable. |
-| `creerTache(nouvelleTache)` | POST | `/taches` | Enregistrer une nouvelle tâche. |
+| `chargerTaches()` | GET | `/taches` | Récupérer toutes les tâches. |
+| `chargerTache(id)` | GET | `/taches/:id` | Récupérer une tâche ou retourner `null` si elle est introuvable. |
+| `creerTache(tache)` | POST | `/taches` | Enregistrer une nouvelle tâche. |
 
-Les fonctions utilisent `async`, `await`, `fetch` et `throw` pour gérer les requêtes et les erreurs. L'adresse de base est `http://localhost:3001/taches`.
+Les fonctions utilisent `async`, `await`, `fetch`, `try...catch` et `throw` pour gérer les requêtes et les erreurs. L'adresse de base est `http://localhost:3000`.
 
 ---
 
 ## Styles CSS (`src/index.css`)
 
-Les styles sont centralisés dans `src/index.css`. Les membres de l'équipe doivent réutiliser les classes communes pour garder une interface cohérente :
+Les styles sont centralisés dans `src/index.css`. Les membres de l'équipe doivent réutiliser les classes communes pour garder une interface cohérente. Les classes utilisées dans les composants doivent correspondre à celles définies dans ce fichier.
 
-- `.conteneur` : conteneur principal centré.
-- `.nav`, `.nav_logo`, `.nav_liens` : barre de navigation supérieure.
-- `.carte` : encadré blanc pour afficher une tâche ou une section.
-- `.champ` : mise en forme d'un champ de formulaire (`label` + `input` ou `textarea`).
-- `.bouton` : bouton d'action principal (bleu `#0284c7`).
-- `.erreur` : encadré rouge pour les messages d'erreur.
+La couleur principale proposée est le bleu Wivetel (`#155EAB`).
 
 ---
 
@@ -191,14 +185,15 @@ Créer ensuite une Pull Request vers `develop` sur GitHub. Les branches `develop
 
 ## Vérifications avant la défense
 
-- [ ] L'API locale (`npm run server`) et React (`npm run dev`) démarrent correctement.
+- [ ] L'API locale et React démarrent correctement.
 - [ ] La liste des tâches s'affiche.
 - [ ] La page de détail fonctionne.
 - [ ] Le formulaire valide les champs obligatoires.
 - [ ] Une nouvelle tâche est enregistrée dans `db.json`.
 - [ ] Les messages de chargement et d'erreur fonctionnent.
+- [ ] Les routes inconnues affichent une page 404.
 - [ ] La navigation fonctionne sans rechargement complet.
-- [ ] `npm run build` réussit sans erreur.
+- [ ] `npm run lint` et `npm run build` réussissent.
 - [ ] Le code est publié sur GitHub.
 
 ## Équipe de développement

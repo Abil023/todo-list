@@ -1,26 +1,50 @@
-import { Routes, Route } from 'react-router-dom';
-import Header from './composants/Header.jsx';
-import ListePage from './pages/ListePage.jsx';
-import DetailsPage from './pages/DetailsPage.jsx';
-import AjouterPage from './pages/AjouterPage.jsx';
-import AProposPage from './pages/AProposPage.jsx';
+import { Routes, Route } from "react-router";
 
-// Composant principal : affiche la barre de navigation en haut
-// puis la page qui correspond à l'adresse (URL) actuelle.
+// Importer le menu de navigation.
+import Header from "./components/Header";
+
+// Importer les différentes pages.
+import Accueil from "./pages/Accueil";
+import AjouterTache from "./pages/AjouterTache";
+import DetailTache from "./pages/DetailTache";
+import APropos from "./pages/APropos";
+import NotFound from "./pages/NotFound";
+
 function App() {
   return (
-    <div>
+    <>
+      {/* Menu commun à toutes les pages. */}
       <Header />
 
       <main className="conteneur">
+
+        {/* Définir les routes de l'application. */}
         <Routes>
-          <Route path="/" element={<ListePage />} />
-          <Route path="/taches/:id" element={<DetailsPage />} />
-          <Route path="/ajouter" element={<AjouterPage />} />
-          <Route path="/apropos" element={<AProposPage />} />
+
+          <Route path="/" element={<Accueil />} />
+
+          <Route
+            path="/ajouter"
+            element={<AjouterTache />}
+          />
+
+          <Route
+            path="/taches/:id"
+            element={<DetailTache />}
+          />
+
+          <Route
+            path="/a-propos"
+            element={<APropos />}
+          />
+
+          {/* Gérer les adresses inexistantes. */}
+          <Route path="*" element={<NotFound />} />
+
         </Routes>
+
       </main>
-    </div>
+    </>
   );
 }
 
