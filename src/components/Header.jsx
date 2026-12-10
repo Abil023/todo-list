@@ -5,7 +5,7 @@ function Header() {
     <header className="header">
 
       {/* Nom de l'application. */}
-      <h1>Wivetel Todo</h1>
+      <h1>Todo - list</h1>
 
       {/* Menu de navigation. */}
       <nav>

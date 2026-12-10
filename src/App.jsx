@@ -20,7 +20,6 @@ function App() {
 
         {/* Définir les routes de l'application. */}
         <Routes>
-
           <Route path="/" element={<Accueil />} />
 
           <Route
@@ -40,7 +39,6 @@ function App() {
 
           {/* Gérer les adresses inexistantes. */}
           <Route path="*" element={<NotFound />} />
-
         </Routes>
 
       </main>
