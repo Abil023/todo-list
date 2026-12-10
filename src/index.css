@@ -1,294 +1,42 @@
-/* ==========================================
-   1. STYLES GÉNÉRAUX
-========================================== */
-
-/* Appliquer un modèle de dimensionnement uniforme. */
-* {
-  box-sizing: border-box;
-}
-
-/* Style général de l'application. */
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f4f6f9;
-  color: #222;
-}
-
+@import "tailwindcss";
 
 /* ==========================================
-   2. MENU DE NAVIGATION (HEADER)
+   1. CHARTE GRAPHIQUE DE L'APPLICATION
 ========================================== */
 
-/* Style de l'en-tête. */
-.header {
-  background-color: #155eab;
-  color: white;
-  padding: 20px;
-}
+@theme {
+  --color-wivetel: #155eab;
+  --color-wivetel-dark: #104780;
+  --color-wivetel-light: #eff6ff;
 
-/* Titre de l'application. */
-.header h1 {
-  margin: 0 0 15px;
-}
+  --color-fond: #f4f6f9;
+  --color-titre: #172b4d;
+  --color-description: #64748b;
 
-/* Organisation des liens du menu. */
-.header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-/* Style des liens. */
-.header nav a {
-  color: white;
-  text-decoration: none;
-  padding: 8px 12px;
-}
-
-/* Effet au survol des liens. */
-.header nav a:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-radius: 5px;
-}
-
-/* Mettre en évidence le lien actif. */
-.header nav a.active {
-  background-color: white;
-  color: #155eab;
-  border-radius: 5px;
-}
-
-
-/* ==========================================
-   3. CONTENEUR PRINCIPAL
-========================================== */
-
-/* Centrer le contenu principal. */
-.conteneur {
-  max-width: 1000px;
-  margin: 30px auto;
-  padding: 20px;
-}
-
-
-/* ==========================================
-   4. PAGE NOT FOUND - ERREUR 404
-========================================== */
-
-/* Centrer le contenu horizontalement et verticalement. */
-.not-found {
-  min-height: 65vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px 20px;
-}
-
-/* Style du numéro 404. */
-.not-found-code {
-  font-size: 120px;
-  font-weight: 900;
-  color: #155eab;
-  line-height: 1;
-  letter-spacing: -5px;
-}
-
-/* Titre de la page. */
-.not-found h1 {
-  font-size: 32px;
-  color: #172b4d;
-  margin: 15px 0;
-}
-
-/* Message explicatif. */
-.not-found p {
-  max-width: 420px;
-  font-size: 16px;
-  color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 30px;
-}
-
-/* Bouton de retour à l'accueil. */
-.not-found-button {
-  background-color: #155eab;
-  color: white;
-  padding: 14px 25px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-/* Effet au survol du bouton. */
-.not-found-button:hover {
-  background-color: #104780;
-  transform: translateY(-2px);
-}
-
-/* Signature de l'application. */
-.not-found small {
-  margin-top: 35px;
-  color: #64748b;
-  font-size: 13px;
+  --color-erreur: #dc2626;
+  --color-avertissement: #d97706;
+  --color-succes: #16a34a;
 }
 
 /* ==========================================
-   5. RECHAREMENT
+   2. STYLES GÉNÉRAUX
 ========================================== */
 
-/* Composant de chargement. */
-.chargement {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 50px 20px;
-  color: #64748b;
-}
+@layer base {
 
-/* Cercle animé. */
-.spinner {
-  width: 45px;
-  height: 45px;
-  border: 4px solid #dbe5ef;
-  border-top-color: #155eab;
-  border-radius: 50%;
-  animation: rotation 1s linear infinite;
-}
-
-/* Animation de rotation. */
-@keyframes rotation {
-  from {
-    transform: rotate(0deg);
+  * {
+    box-sizing: border-box;
   }
 
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ==========================================
-   6. ERREUR
-========================================== */
-
-/* Conteneur du message d'erreur. */
-.message-erreur {
-  background-color: #fff1f2;
-  border: 1px solid #fecaca;
-  border-radius: 10px;
-  padding: 30px;
-  text-align: center;
-  color: #b91c1c;
-}
-
-.message-erreur h3 {
-  margin-top: 0;
-  color: #991b1b;
-}
-
-/* Bouton de nouvelle tentative. */
-.bouton-reessayer {
-  background-color: #dc2626;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.bouton-reessayer:hover {
-  background-color: #b91c1c;
-}
-
-/* ==========================================
-   7. TACHE CARD
-========================================== */
-/* Carte d'une tâche. */
-.carte {
-  background-color: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: 0.3s;
-}
-
-.carte:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-.carte h2 {
-  font-size: 20px;
-  color: #172b4d;
-  margin-top: 0;
-}
-
-.carte p {
-  color: #64748b;
-  line-height: 1.6;
-}
-
-/* Lien vers les détails. */
-.bouton-detail {
-  display: inline-block;
-  background-color: #155eab;
-  color: white;
-  padding: 10px 18px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.bouton-detail:hover {
-  background-color: #104780;
-}
-
-
-/* ==========================================
-   8. RESPONSIVE DESIGN
-========================================== */
-
-/* Adapter l'interface aux écrans mobiles. */
-@media (max-width: 600px) {
-
-  .header {
-    padding: 15px;
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
   }
 
-  .header h1 {
-    font-size: 24px;
+  button {
+    cursor: pointer;
   }
 
-  .header nav {
-    gap: 8px;
-  }
-
-  .header nav a {
-    font-size: 14px;
-    padding: 8px;
-  }
-
-  .conteneur {
-    margin: 15px auto;
-    padding: 15px;
-  }
-
-  .not-found-code {
-    font-size: 85px;
-  }
-
-  .not-found h1 {
-    font-size: 24px;
-  }
-
-  .not-found p {
-    font-size: 14px;
-  }
 }
